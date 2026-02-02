@@ -1,0 +1,35 @@
+For the gardening problem, I think the AI-generated solution did a lot of things well.
+One of the biggest strengths is that it's very careful when solving the system of equations
+for the fertilizing mixing proportions. It doesn't just use one formula, it tries a reduced 
+2 x 2 sysrem first, and if it fails, it falls back to a full 3 x 3 system with the Gaussian elimination
+as it mentioned in the comments. For example, the solve_with_reduced_system() function checks if the
+determinant is too small and gives a clear error message if the system is singular or ill-conditioned.
+My code, on the other hand, just calculate the mix directly from the given formulas from the 
+math section on the instructions page, which sometimes has some discrepancies with the outputs
+or even Nan values when the inputs are unusual. 
+
+Another thing the AI did well is that ti gives the user feedback and warnings. It clearly asks for
+each nutrient proportion and then prints warnings if the resulting mix proportions are outside the
+[0, 1] range, or if rounding erros make the sum of M1, M2, and M3 not exactly equal 1. For example, 
+print_mix_and_totals() will print a note if the proportions don't sum to 1 perfectly.
+This is really helpful because it lets the user know when the mix might not be exactly balanced.
+In my code, I don't have any of these warnings, so the user might think the solution is perfect even
+if it's slightly off. I also noticed that when I compared outputs, the AI's results
+sometimes had slight discrepancies compared to the equations I had written, probably because it uses
+more precise algebra methods that handle rounding differently. 
+
+There are a couple problems with the AI code, thought. First, it's really long and kind of complicated,
+especially the Gaussian elimination part. While it looks cool, it makes the code harder
+to read and understand. For example, the solve_with_gaussian() function is over 80 lines with all
+the pivoting and elimination logic, which seems like overkill for this assignment. 
+Second, while the AI warns if the mix is outside [0, 1], it doesn't really give a solution if
+the mix is impossible, it just prints a warning. This could confuse users who want a corrected answer or
+some suggestion for fixing the mix.
+
+Overall, I would partially trust the AI-generated code for a real project. I like that it is careful
+and checks for errors, and handles egde cases better than my code. At the same time, it's more complicated
+than necessary, and it doesn't try to fix impossible mixes. I also noticed that the outputs can be 
+slightly different from what I would calculate manually, which shows it's more precise, but might
+confuse useres expecting exact matches. If I were using this for a projevct, I woudl keep the error checks
+and maybe the fallback system but simplify some of the Gaussian elimination parts to make
+it easier to read.
